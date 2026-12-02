@@ -1,6 +1,6 @@
 /** @jsx jsx */
 
-import { ReactNode } from 'react';
+import { CSSProperties, ReactNode } from 'react';
 import { GatsbyImage } from 'gatsby-plugin-image';
 import {
   BLOCKS,
@@ -12,6 +12,18 @@ import {
 import { documentToReactComponents } from '@contentful/rich-text-react-renderer';
 import { Box, Divider, Heading, Text, Link, jsx } from 'theme-ui';
 import shortid from 'shortid';
+
+const getImageStyle = (description?: string): CSSProperties | undefined => {
+  if (!description?.trimStart().startsWith('{')) {
+    return undefined;
+  }
+
+  try {
+    return JSON.parse(description);
+  } catch {
+    return undefined;
+  }
+};
 
 const jsonToHTML = (document: Document, assets: any) => {
   const options = {
@@ -67,7 +79,7 @@ const jsonToHTML = (document: Document, assets: any) => {
         return (
           <GatsbyImage
             image={img.gatsbyImageData}
-            style={img.description ? JSON.parse(img.description) : undefined}
+            style={getImageStyle(img.description)}
             alt={img.title}
           />
         );
