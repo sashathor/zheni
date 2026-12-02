@@ -1,0 +1,20 @@
+diff --git a/create-file-node-from-buffer.js b/create-file-node-from-buffer.js
+--- a/create-file-node-from-buffer.js
++++ b/create-file-node-from-buffer.js
+@@ -4,7 +4,6 @@
+ 
+ const path = require(`path`);
+ 
+-const fileType = require(`file-type`);
+ 
+ const {
+   createFileNode
+@@ -84,7 +83,7 @@
+     // If the user did not provide an extension and we couldn't get
+     // one from remote file, try and guess one
+     if (typeof ext === `undefined`) {
+-      const filetype = await fileType.fromBuffer(buffer);
++      const filetype = await (await import("file-type")).fileTypeFromBuffer(buffer);
+       ext = filetype ? `.${filetype.ext}` : `.bin`;
+     }
+ 

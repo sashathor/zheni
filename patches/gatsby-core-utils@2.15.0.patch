@@ -1,0 +1,20 @@
+diff --git a/dist/fetch-remote-file.js b/dist/fetch-remote-file.js
+--- a/dist/fetch-remote-file.js
++++ b/dist/fetch-remote-file.js
+@@ -7,7 +7,6 @@
+ 
+ var _got = _interopRequireDefault(require("got"));
+ 
+-var _fileType = _interopRequireDefault(require("file-type"));
+ 
+ var _path = _interopRequireDefault(require("path"));
+ 
+@@ -187,7 +186,7 @@
+   if (ext === ``) {
+     if (response.statusCode === 200) {
+       // if this is fresh response - try to guess extension and cache result for future
+-      const filetype = await _fileType.default.fromFile(tmpFilename);
++      const filetype = await (await import("file-type")).fileTypeFromFile(tmpFilename);
+ 
+       if (filetype) {
+         ext = `.${filetype.ext}`;
